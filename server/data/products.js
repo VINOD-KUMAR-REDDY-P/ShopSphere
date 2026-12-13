@@ -9,7 +9,7 @@ const products = [
     categorySlug: "electronics",
     brand: "SoundPro",
     images: [
-      "https://placehold.co/600x600?text=Headphones"
+      "https://images.pexels.com/photos/13106284/pexels-photo-13106284.jpeg"
     ],
     featured: true
   },
@@ -23,7 +23,7 @@ const products = [
     categorySlug: "electronics",
     brand: "TechFit",
     images: [
-      "https://placehold.co/600x600?text=Smart+Watch"
+      "https://images.pexels.com/photos/11700618/pexels-photo-11700618.jpeg"
     ],
     featured: true
   },
@@ -37,7 +37,7 @@ const products = [
     categorySlug: "electronics",
     brand: "ClickPro",
     images: [
-      "https://placehold.co/600x600?text=Mouse"
+      "https://images.pexels.com/photos/34030114/pexels-photo-34030114.jpeg"
     ],
     featured: false
   },
@@ -51,7 +51,7 @@ const products = [
     categorySlug: "fashion",
     brand: "UrbanWear",
     images: [
-      "https://placehold.co/600x600?text=Tshirt"
+      "https://images.pexels.com/photos/36942017/pexels-photo-36942017.jpeg"
     ],
     featured: true
   },
@@ -65,7 +65,7 @@ const products = [
     categorySlug: "fashion",
     brand: "StyleBag",
     images: [
-      "https://placehold.co/600x600?text=Handbag"
+      "https://images.pexels.com/photos/9327162/pexels-photo-9327162.jpeg"
     ],
     featured: false
   },
@@ -79,7 +79,7 @@ const products = [
     categorySlug: "home-kitchen",
     brand: "HomeChef",
     images: [
-      "https://placehold.co/600x600?text=Mixer"
+      "https://images.pexels.com/photos/6996340/pexels-photo-6996340.jpeg"
     ],
     featured: true
   },
@@ -93,7 +93,7 @@ const products = [
     categorySlug: "home-kitchen",
     brand: "HomeStyle",
     images: [
-      "https://placehold.co/600x600?text=Mugs"
+      "https://images.pexels.com/photos/31064639/pexels-photo-31064639.jpeg"
     ],
     featured: false
   },
@@ -107,7 +107,7 @@ const products = [
     categorySlug: "books",
     brand: "TechBooks",
     images: [
-      "https://placehold.co/600x600?text=JavaScript+Book"
+      "https://images.pexels.com/photos/1181703/pexels-photo-1181703.jpeg"
     ],
     featured: true
   },
@@ -121,7 +121,7 @@ const products = [
     categorySlug: "sports",
     brand: "FitLife",
     images: [
-      "https://placehold.co/600x600?text=Yoga+Mat"
+      "https://images.pexels.com/photos/6339731/pexels-photo-6339731.jpeg"
     ],
     featured: false
   },
@@ -135,7 +135,7 @@ const products = [
     categorySlug: "sports",
     brand: "PlayMax",
     images: [
-      "https://placehold.co/600x600?text=Football"
+      "https://media.istockphoto.com/id/1150952747/photo/close-up-of-legs-and-feet-of-football-player-in-blue-socks-and-shoes-running-and-dribbling.jpg?s=2048x2048&w=is&k=20&c=ZExHDcDERHr-6lbrAjL9L3-xGMi8uzq_zpspM_0ca9Y="
     ],
     featured: true
   }
