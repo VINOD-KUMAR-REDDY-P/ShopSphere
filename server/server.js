@@ -81,6 +81,13 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "ShopSphere API is running successfully!"
+  });
+});
+
 // Existing APIs
 app.use("/api/products", productRoutes);
 
