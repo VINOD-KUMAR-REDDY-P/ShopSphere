@@ -1,7 +1,9 @@
+
 import { Link } from "react-router-dom";
 
 function ProductCard({ product }) {
   const image =
+    product.images?.[0] ||
     product.image ||
     product.imageUrl ||
     "https://placehold.co/400x300?text=ShopSphere";
@@ -16,6 +18,7 @@ function ProductCard({ product }) {
           alt={name}
           className="h-52 w-full object-cover"
           onError={(event) => {
+            console.error("Product image failed:", image);
             event.currentTarget.src =
               "https://placehold.co/400x300?text=No+Image";
           }}
@@ -32,7 +35,9 @@ function ProductCard({ product }) {
         </p>
 
         <p className="mt-1 text-sm text-gray-500">
-          {Number(product.stock ?? 0) > 0 ? "In stock" : "Out of stock"}
+          {Number(product.stock ?? 0) > 0
+            ? "In stock"
+            : "Out of stock"}
         </p>
 
         <Link

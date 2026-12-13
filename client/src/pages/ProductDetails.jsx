@@ -1,8 +1,8 @@
+
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { fetchProductById } from "../services/productService";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import { addCartItem } from "../redux/cartSlice";
 
 function ProductDetails() {
@@ -11,9 +11,17 @@ function ProductDetails() {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  
-    const dispatch = useDispatch();
-    const navigate = useNavigate();
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const { isAuthenticated, user } = useSelector(
+    (state) => state.auth
+  );
+
+  const { loading: cartLoading } = useSelector(
+    (state) => state.cart
+  );
 
   useEffect(() => {
     const loadProduct = async () => {
@@ -25,7 +33,8 @@ function ProductDetails() {
         setProduct(data);
       } catch (err) {
         setError(
-          err.response?.data?.message || "Unable to load this product."
+          err.response?.data?.message ||
+            "Unable to load this product."
         );
       } finally {
         setLoading(false);
@@ -35,51 +44,43 @@ function ProductDetails() {
     loadProduct();
   }, [id]);
 
-    const { isAuthenticated, user } = useSelector(
-    (state) => state.auth
-    );
-
-    const { loading: cartLoading } = useSelector(
-    (state) => state.cart
-    );
-
-    const handleAddToCart = async () => {
+  const handleAddToCart = async () => {
     if (!isAuthenticated) {
-        navigate("/login");
-        return;
+      navigate("/login");
+      return;
     }
 
     if (user?.role !== "customer") {
-        alert("Only customer accounts can add products to cart.");
-        return;
+      alert("Only customer accounts can add products to cart.");
+      return;
     }
 
     if (!product || product.stock < 1) {
-        alert("This product is currently out of stock.");
-        return;
+      alert("This product is currently out of stock.");
+      return;
     }
 
     const result = await dispatch(
-        addCartItem({
+      addCartItem({
         productId: product._id,
         quantity: 1,
-        })
+      })
     );
 
     if (addCartItem.fulfilled.match(result)) {
-        alert("Product added to cart successfully!");
+      alert("Product added to cart successfully!");
     } else {
-        alert(result.payload || "Unable to add product to cart.");
+      alert(result.payload || "Unable to add product to cart.");
     }
-    };
+  };
 
-    if (loading) {
+  if (loading) {
     return (
-        <div className="py-20 text-center">
+      <div className="py-20 text-center">
         Loading product details...
-        </div>
+      </div>
     );
-    }
+  }
 
   if (error || !product) {
     return (
@@ -96,7 +97,9 @@ function ProductDetails() {
   }
 
   const name = product.name || product.title || "Product";
+
   const image =
+    product.images?.[0] ||
     product.image ||
     product.imageUrl ||
     "https://placehold.co/600x450?text=ShopSphere";
@@ -114,8 +117,9 @@ function ProductDetails() {
           <img
             src={image}
             alt={name}
-            className="h-80 w-full rounded-lg object-cover"
+            className="h-80 w-full rounded-lg object-contain"
             onError={(event) => {
+              console.error("Product image failed:", image);
               event.currentTarget.src =
                 "https://placehold.co/600x450?text=No+Image";
             }}
@@ -145,25 +149,31 @@ function ProductDetails() {
 
             <p>
               <span className="font-semibold">Availability: </span>
-              <span className={inStock ? "text-green-600" : "text-red-600"}>
+              <span
+                className={
+                  inStock ? "text-green-600" : "text-red-600"
+                }
+              >
                 {inStock ? "In Stock" : "Out of Stock"}
               </span>
             </p>
 
             <p>
-              <span className="font-semibold">Available Quantity: </span>
+              <span className="font-semibold">
+                Available Quantity:{" "}
+              </span>
               {product.stock ?? 0}
             </p>
           </div>
 
           <button
             onClick={handleAddToCart}
-            disabled={!product || product.stock < 1 || cartLoading}
+            disabled={!inStock || cartLoading}
             className="rounded bg-gray-900 px-6 py-3 text-white hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {cartLoading
               ? "Adding..."
-              : product?.stock < 1
+              : !inStock
                 ? "Out of Stock"
                 : "Add to Cart"}
           </button>
